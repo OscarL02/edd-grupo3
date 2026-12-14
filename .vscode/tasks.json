@@ -1,0 +1,103 @@
+{
+    "version": "2.0.0",
+    "tasks":
+    [
+        {
+            "label": "configure build (debug)",
+            "type": "process",
+            "command": "cmake",
+            "args": [
+                "--preset",
+                "debug"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "build edd (debug)",
+            "type": "process",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "--preset",
+                "debug"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "dependsOn": "configure build (debug)",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        
+
+
+        {
+            "label": "configure build (optimized)",
+            "type": "process",
+            "command": "cmake",
+            "args": [
+                "--preset",
+                "release"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "build edd (optimized)",
+            "type": "process",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "--preset",
+                "release"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "dependsOn": "configure build (optimized)",
+            "group": "build"
+        },
+        
+
+        ///////////////
+        // Run tasks //
+        ///////////////
+        
+        {
+            "label": "run (debug)",
+            "type": "process",
+            "command": "${workspaceFolder}/build/debug/edd",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "build edd (debug)",
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "run (optimized)",
+            "type": "process",
+            "command": "${workspaceFolder}/build/release/edd",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "build edd (optimized)",
+            "group": "test"
+        }
+    ]
+}

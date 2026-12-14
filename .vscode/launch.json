@@ -1,0 +1,43 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Build: Debug",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug/executable_bin",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "preLaunchTask": "build edd (debug)",
+            "setupCommands": [
+                {
+                    "description": "Enable GDB pretty printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "visualizerFile": "/home/blo/.config/Code/User/workspaceStorage/c3b77d00b6bef158b960745d6e9a2580/tonka3000.qtvsctools/qt.natvis.xml"
+        },
+        {
+            "name": "Build: Release",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/release/executable_bin",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "preLaunchTask": "build edd (optimized)",
+            "noDebug": true,
+            "visualizerFile": "/home/blo/.config/Code/User/workspaceStorage/c3b77d00b6bef158b960745d6e9a2580/tonka3000.qtvsctools/qt.natvis.xml"
+        }
+    ]
+}
