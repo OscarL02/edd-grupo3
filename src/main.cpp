@@ -57,7 +57,10 @@ int main(int argc, char** argv) {
     insertLugar({"Parque Erick Barrondo",           14.638, -90.54229});
     insertLugar({"Plaza Berlín",                    14.570, -90.52565});
     
+    // Para eliminar elementos utilizar:
+    //remove(const size_t row, const size_t col)
 
+    // Para graficar la matriz:
     Plotter plotter;
     plotter.dot(ciudadGuatemala);
     PngFile png = plotter.plot();
